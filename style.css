@@ -1,0 +1,75 @@
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--blue:#2457d6;--deep:#122f80;--ink:#10182b;--soft:#4a566e;--line:#cfd8ea;--pale:#eaf0fd;--red:#c62828}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid #ffb300;outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1,h2{line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,62px);font-weight:750}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:720;margin-bottom:20px}
+h3{font-size:20px;line-height:1.25;font-weight:680}
+.lead{font-size:clamp(18px,1.6vw,20px);max-width:36em}
+.note{font-size:15px;color:var(--soft)}
+.btn{display:inline-block;padding:15px 26px;border-radius:8px;background:var(--blue);color:#fff;font-weight:680;font-size:18px;text-decoration:none}
+.btn:hover{background:var(--deep)}
+
+.hero{background:var(--blue);color:#fff;padding:0 max(5vw,20px);overflow:hidden}
+.hero nav{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding:20px 0}
+.hero nav a{color:#fff;text-decoration:none;font-size:16px;padding:10px 0}
+.hero nav a:hover{text-decoration:underline}
+.hero nav .brand{font-weight:750;font-size:20px;margin-right:auto;display:flex;gap:10px;align-items:center}
+.hero nav img{width:34px;border-radius:8px;box-shadow:0 0 0 1px #ffffff55}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(28px,4vw,56px)}
+.copy{padding-bottom:clamp(36px,5vw,72px)}
+.copy .lead{margin:22px 0 30px}
+.hero .btn{background:#fff;color:var(--deep)}
+.hero .btn:hover{background:var(--pale)}
+.hero .note{color:#e3ebff;margin-top:16px}
+.shot{align-self:end;margin-right:max(-5vw,-90px)}
+.shot img{border-radius:12px 0 0;box-shadow:0 0 0 1px #0d266b40,0 24px 60px #0a1f5c80}
+
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.two p+p{margin-top:16px}
+.two figure img{border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.flip{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.pale{background:var(--pale)}
+
+.checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:36px}
+.checks li{border-top:1px solid var(--ink);padding:18px 0 28px}
+.checks p{color:var(--soft);margin-top:6px;font-size:16px}
+
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:17px}
+th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink);font-size:18px}
+tbody th{font-weight:500}
+td{width:27%}
+.no{color:var(--soft)}
+
+.deep{background:var(--deep);color:#fff}
+.safe{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 56px;margin-top:32px}
+.safe p{color:#d5dffa;margin-top:4px}
+.must{margin-top:40px;padding-top:26px;border-top:1px solid #ffffff55;font-size:20px;max-width:44em}
+
+.quote{font-size:clamp(80px,14vw,176px);line-height:.9;font-weight:780;letter-spacing:-.05em;color:var(--blue)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.get .btn{margin:10px 0 14px}
+.get ol{padding-left:1.3em}
+.get li+li{margin-top:12px}
+footer{padding:32px max(5vw,20px);border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+
+@media(max-width:860px){
+ .top,.two,.flip,.get{grid-template-columns:minmax(0,1fr)}
+ .copy{padding-bottom:0}
+ .shot{margin-right:-5vw}
+ .checks,.safe{grid-template-columns:minmax(0,1fr)}
+ .flip figure{order:2}
+}
+@media(min-width:600px) and (max-width:860px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero nav a:not(.brand):not(.keep){display:none}table{font-size:15px}td{width:29%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

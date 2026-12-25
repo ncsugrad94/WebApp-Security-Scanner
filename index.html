@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SecurityTester: website security scanner for Windows</title>
+<meta name="description" content="Scan a website you own for OWASP Top 10 problems from your Windows PC. Free for one site for 30 days.">
+<meta property="og:title" content="SecurityTester">
+<meta property="og:description" content="Scan a website you own for OWASP Top 10 problems from your Windows PC. Free for one site for 30 days.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ncsugrad94.github.io/WebApp-Security-Scanner/">
+<meta property="og:image" content="https://ncsugrad94.github.io/WebApp-Security-Scanner/img/icon.png">
+<link rel="canonical" href="https://ncsugrad94.github.io/WebApp-Security-Scanner/">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="in">
+<nav aria-label="Main">
+<a class="brand" href="#top"><img src="img/icon.png" alt="" width="34" height="34">SecurityTester</a>
+<a href="#checks">What it checks</a><a href="#free">Free and licensed</a><a href="#safety">Safety</a><a class="keep" href="#download">Download</a>
+</nav>
+<div class="top" id="top">
+<div class="copy">
+<h1>Find the holes in your website before someone else does</h1>
+<p class="lead">SecurityTester is a Windows app that scans a site you own for OWASP Top 10 problems and shows you what it found, worst first.</p>
+<a class="btn" href="#checks">See what it checks</a>
+<p class="note">Windows download coming soon. Free for one website for 30 days.</p>
+</div>
+<div class="shot"><img src="img/findings.webp" width="1824" height="1395" alt="A SecurityTester report listing 16 findings: 1 critical, 5 high, 3 medium, 4 low and 3 informational. The first is an exposed .env file."></div>
+</div></div></header>
+
+<main>
+<section class="band"><div class="in two">
+<div>
+<h2>See the proof, not just a warning</h2>
+<p>With a license, each finding shows the request SecurityTester sent and the response your site gave. Passwords and cookies are redacted.</p>
+<p>You also get a safe, read-only command, so your developer can confirm the problem without taking the app's word for it.</p>
+</div>
+<figure><img src="img/evidence.webp" loading="lazy" alt="A critical finding for an exposed .env file, with the request and the response side by side and the password redacted."><figcaption>From a licensed scan of a demo shop we built with deliberate mistakes.</figcaption></figure>
+</div></section>
+
+<section class="band pale"><div class="in two flip">
+<figure><img src="img/fix.webp" loading="lazy" alt="The How to fix tab, showing steps to remove exposed files and ready-made nginx and Apache settings."><figcaption>The fix plan from the same demo scan.</figcaption></figure>
+<div>
+<h2>Know what to fix first</h2>
+<p>The licensed fix plan groups related findings into one job and puts the most serious at the top.</p>
+<p>Where a server setting solves it, the plan gives you the nginx or Apache lines to copy.</p>
+</div>
+</div></section>
+
+<section class="band" id="checks"><div class="in">
+<h2>What it checks</h2>
+<p class="lead">The app follows the links on your site, then runs these checks across the pages it finds.</p>
+<ul class="checks">
+<li><h3>HTTPS and certificates</h3><p>Missing redirects and HSTS, untrusted or expiring certificates, and passwords sent without encryption.</p></li>
+<li><h3>Security headers</h3><p>Content Security Policy, clickjacking protection and version numbers your server gives away.</p></li>
+<li><h3>Exposed files</h3><p>.git folders, .env files, config backups, database dumps and open directory listings.</p></li>
+<li><h3>Cookies and CORS</h3><p>Session cookies missing their protections, and sites that trust requests from any origin.</p></li>
+<li><h3>Outdated components</h3><p>Server software, CMS and JavaScript library versions, matched to known CVEs and end-of-life dates.</p></li>
+<li><h3>Error leaks</h3><p>Stack traces and debug pages that tell a stranger how your site is built.</p></li>
+</ul>
+</div></section>
+
+<section class="band pale" id="free"><div class="in">
+<h2>Start free, unlock the rest with a license</h2>
+<table>
+<thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Licensed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Websites</th><td>One</td><td>Any you may test</td></tr>
+<tr><th scope="row">Time limit</th><td>30 days</td><td>Your license term</td></tr>
+<tr><th scope="row">OWASP Top 10 scan and scan history</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Fix plan, evidence and proof commands</th><td class="no">No</td><td>Yes</td></tr>
+<tr><th scope="row">PDF, HTML, CSV, JSON and SARIF reports</th><td class="no">No</td><td>Yes</td></tr>
+<tr><th scope="row">Tests with a login, an API spec or your source code</th><td class="no">No</td><td>Yes</td></tr>
+<tr><th scope="row">XSS and SQL injection tests</th><td class="no">No</td><td>Yes</td></tr>
+<tr><th scope="row">Scheduled scans with desktop alerts</th><td class="no">No</td><td>Yes</td></tr>
+<tr><th scope="row">Command-line scanner for build pipelines</th><td class="no">No</td><td>Yes</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band deep" id="safety"><div class="in">
+<h2>Built to leave your site as it found it</h2>
+<ul class="safe">
+<li><h3>It only reads</h3><p>The scanner sends GET, HEAD and OPTIONS requests. It never sends your site a POST form, and it skips links that look like logout or delete.</p></li>
+<li><h3>It stays on your site</h3><p>Every request is checked against the site you named. Subdomains are included only if you allow them.</p></li>
+<li><h3>It goes slowly</h3><p>Five requests a second by default, 300 at most per scan, and a Stop button.</p></li>
+<li><h3>Your results stay with you</h3><p>Scans are stored on your computer, with no usage tracking. Component lookups send only product names and versions, and you can turn them off.</p></li>
+</ul>
+<p class="must">Only scan sites you own or have written permission to test. Testing a site without permission can be a crime. Any scan can add load or trigger alerts, so use a staging copy when you can.</p>
+</div></section>
+
+<section class="band"><div class="in two">
+<p class="quote">$60k</p>
+<div>
+<h2>The quote that started it</h2>
+<p>That was the price for one penetration test of one company website. Steve Schoenberg, an engineer with more than 30 years in telecom, healthcare and finance systems, built SecurityTester so the careful, repeatable first pass could be run as often as you like.</p>
+<p>It doesn't replace a qualified human tester when an auditor requires one. It lets you fix the easy problems before that test begins.</p>
+</div>
+</div></section>
+
+<section class="band pale" id="download"><div class="in">
+<h2>Download SecurityTester</h2>
+<div class="get">
+<div>
+<p>The Windows installer isn't available yet. When it is, you'll download it here, for Windows 10 and 11, 64-bit.</p>
+</div>
+<ol>
+<li>Run the installer. It isn't code-signed yet, so Windows may show "Windows protected your PC". Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li>Read and accept the Terms of Use.</li>
+<li>Enter your site's address, confirm you may test it, and start the scan. The first site you scan is the one your free copy keeps.</li>
+</ol>
+</div></div></section>
+</main>
+<footer><div class="in">SecurityTester. OWASP does not endorse or certify this product.</div></footer>
+</body>
+</html>
